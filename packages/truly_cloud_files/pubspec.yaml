@@ -1,0 +1,31 @@
+name: truly_cloud_files
+description: "Cloud File Server by Truly's protocol and both ends of it, all but Android's own parts (the user, 2026-12-21; DESIGN.md is the contract). The Command Center's CloudFileSource (a truly_file_source FileSource for one of the account's phones, shown by Files' own screens), over a direct WebRTC link or serverws's commands and chunked transfers; and the phone's handler, link server and transfers, over any FileSource (truly_cloud_files_phone gives it Android's chosen folders). Web-safe: no dart:io, no account package, no plugin of its own."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The file system as an interface: what CloudFileSource implements and
+  # what the phone's handler serves.
+  truly_file_source:
+    path: ../truly_file_source
+  # Every call to trulysuite.com (commands, signals, transfers).
+  truly_api_client:
+    path: ../truly_api_client
+  # The direct link's channels, 16 KB chunks with back-pressure, the
+  # gathered description and the ICE servers (shared with the beams).
+  truly_data_channel:
+    path: ../truly_data_channel
+  flutter_webrtc: 1.6.2+hotfix.3
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+  # test/: a made-up serverws for the server route (MockClient).
+  http: ^1.6.0

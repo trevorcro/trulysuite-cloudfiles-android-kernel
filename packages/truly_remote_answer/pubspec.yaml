@@ -1,0 +1,23 @@
+name: truly_remote_answer
+description: "What every app answering its owner's other devices shares (2026-12-21, for Cloud File Server by Truly; Cloud Text Messaging by Truly to move onto it): the switch that is off until turned on after a disclosure (RemoteSwitch, kept on the phone and read afresh from a push's background isolate), the phone's own log of everything done from another device (RemoteLog, kept on the phone only, never uploaded) and its card (RemoteLogCard), and the checks that an ask is from one of the account's own devices, never a friend (RemoteAsk, over truly_find_ring's FindReply)."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.5
+  # FindReply: the claimed command's id, token and API, as a device not in
+  # front (no location: truly_find_ring).
+  truly_find_ring:
+    path: ../truly_find_ring
+  # The cards' look, the confirm dialog.
+  truly_ui:
+    path: ../truly_ui
+
+dev_dependencies:
+  flutter_lints: ^4.0.0

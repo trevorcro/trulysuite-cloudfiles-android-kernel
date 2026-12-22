@@ -1,0 +1,43 @@
+name: truly_cloud_files_phone
+description: "Cloud File Server by Truly, the phone's Android side (the user, 2026-12-21): the folders the person chose in Android's folder chooser (truly_folder_access; no permission, no Play declaration, never All files access) served to their own other devices, the Command Center first, by truly_cloud_files' handler over both routes. A truly_find_ring FindAnswerer for the files_* pushes, answered with the app closed. Off until turned on after a disclosure; the account's own devices only, never a friend; view only per folder unless chosen otherwise; a delete is the folder's Trash, never gone; a log on the phone of everything opened or changed; a notice while a link or a transfer runs, with Stop. Apart from truly_cloud_files so the Command Center's web and Windows builds never carry truly_find_ring's account, push and Android parts."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.5
+  # The temporary copies a file goes through on its way in or out.
+  path_provider: ^2.1.6
+  # The protocol, the one handler, the link server and the transfers.
+  truly_cloud_files:
+    path: ../truly_cloud_files
+  # The FileSource the shared folders are served as.
+  truly_file_source:
+    path: ../truly_file_source
+  # Android's folder chooser and the Storage Access Framework: NO
+  # permission.
+  truly_folder_access:
+    path: ../truly_folder_access
+  # FindAnswerer, the hook it fills, and the push that brings the commands
+  # (no location).
+  truly_find_ring:
+    path: ../truly_find_ring
+  # The switch, the log and its card, and the own-devices-only check,
+  # shared with every app that answers its owner's other devices.
+  truly_remote_answer:
+    path: ../truly_remote_answer
+  # The notice while connected (with Stop) and a line for every change.
+  truly_notifications:
+    path: ../truly_notifications
+  truly_api_client:
+    path: ../truly_api_client
+  truly_ui:
+    path: ../truly_ui
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
